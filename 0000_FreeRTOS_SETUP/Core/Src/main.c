@@ -53,7 +53,35 @@ const osThreadAttr_t defaultTask_attributes = {
   .stack_size = 128 * 4,
   .priority = (osPriority_t) osPriorityNormal,
 };
+
 /* USER CODE BEGIN PV */
+/* ============= RTOS OBJECT HANDLES ============= */
+/* Queues */
+QueueHandle_t queueExample;
+QueueHandle_t queueStructExample;
+
+/* Semaphores */
+SemaphoreHandle_t semBinaryExample;
+SemaphoreHandle_t semCountingExample;
+
+/* Mutex */
+SemaphoreHandle_t mutexExample;
+
+/* Event Groups */
+EventGroupHandle_t eventGroupExample;
+
+/* Software Timer */
+TimerHandle_t timerExample;
+
+
+/* ============= QUEUE DATA TYPES ============= */
+/* Example structure for queue transfer */
+typedef struct
+{
+    uint8_t id;
+    float value;
+
+} QueueData_t;
 
 /* USER CODE END PV */
 
@@ -109,10 +137,39 @@ int main(void)
 
   /* USER CODE BEGIN RTOS_MUTEX */
   /* add mutexes, ... */
+  /* ============= MUTEX CREATION ============= */
+
+  /* Mutex used to protect shared resources
+     (UART, SPI, I2C, shared variables, etc.) */
+  mutexExample = xSemaphoreCreateMutex();
+
+  /* Error check */
+  if(mutexExample == NULL)
+  {
+      Error_Handler();
+  }
   /* USER CODE END RTOS_MUTEX */
 
   /* USER CODE BEGIN RTOS_SEMAPHORES */
   /* add semaphores, ... */
+  /* ============= SEMAPHORE CREATION ============= */
+
+  /* Binary semaphore
+     Used for simple task synchronization or ISR → task signaling */
+  semBinaryExample = xSemaphoreCreateBinary();
+
+  /* Counting semaphore
+     Useful when multiple events/resources must be counted */
+  semCountingExample = xSemaphoreCreateCounting(
+                          5,      // maximum count
+                          0       // initial count
+                       );
+
+  /* Error check */
+  if(semBinaryExample == NULL || semCountingExample == NULL)
+  {
+      Error_Handler();
+  }
   /* USER CODE END RTOS_SEMAPHORES */
 
   /* USER CODE BEGIN RTOS_TIMERS */
@@ -121,6 +178,24 @@ int main(void)
 
   /* USER CODE BEGIN RTOS_QUEUES */
   /* add queues, ... */
+  /* ============= QUEUE CREATION ============= */
+  /* Queue of integers */
+  queueExample = xQueueCreate(
+                      10,              // queue length
+                      sizeof(int)      // item size
+                 );
+
+  /* Queue of structures */
+  queueStructExample = xQueueCreate(
+                          5,
+                          sizeof(QueueData_t)
+                       );
+
+  /* Error check */
+  if(queueExample == NULL || queueStructExample == NULL)
+  {
+      Error_Handler();
+  }
   /* USER CODE END RTOS_QUEUES */
 
   /* Create the thread(s) */
