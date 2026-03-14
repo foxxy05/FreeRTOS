@@ -49,3 +49,21 @@ Command-line arguments:  -os win32 -ws win32 -arch x86_64 -data D:\GitHub\foxxy_
 
 !ENTRY com.st.stm32cube.ide.mcu.ide 1 1 2026-03-11 16:47:05.130
 !MESSAGE Started RMI Server, listening on port 41337
+!SESSION 2026-03-13 11:07:28.574 -----------------------------------------------
+eclipse.buildId=Version 1.19.0
+java.version=21.0.3
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_IN
+Command-line arguments:  -os win32 -ws win32 -arch x86_64
+
+!ENTRY com.st.stm32cube.ide.mcu.informationcenter 4 4 2026-03-13 11:07:37.234
+!MESSAGE CubeMX plugin appears to be active, Log4j initialization might be too late.
+
+!ENTRY com.st.stm32cube.ide.mcu.informationcenter 1 1 2026-03-13 11:07:37.253
+!MESSAGE Log4j2 initialized with config file D:\GitHub\foxxy_05\FreeRTOS\.metadata\.log4j2.xml
+
+!ENTRY com.st.stm32cube.ide.mcu.ide 1 1 2026-03-13 11:08:02.188
+!MESSAGE Started RMI Server, listening on port 41337
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-03-13 11:09:31.311
+!MESSAGE Indexed '0001_LED_BLINK' (34 sources, 100 headers) in 6.43 sec: 7,849 declarations; 50,115 references; 0 unresolved inclusions; 1 syntax errors; 2 unresolved names (0.0035%)
